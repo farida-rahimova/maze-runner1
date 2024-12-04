@@ -432,6 +432,76 @@ MonoBehaviour:
   jumpHeight: 2
   gravity: -9.81
   groundCheckRadius: 0.5
+--- !u!1 &1664538453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1664538456}
+  - component: {fileID: 1664538455}
+  - component: {fileID: 1664538454}
+  m_Layer: 0
+  m_Name: BackgroundMusicManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1664538454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664538453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ade9703eda9b3c84f889f6b44343b34e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  transmitter: {fileID: 465650738}
+--- !u!114 &1664538455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664538453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 464088183d2a1484ab8fb64e356c9f5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _autoConnect: 1
+  _closeOnPause: 0
+  _mapBundle: {fileID: 0}
+  _workInEditor: 0
+  _localHostMode: 0
+  _localPortMode: 2
+  _localReceiver: {fileID: 0}
+  _localHost: 192.168.244.255
+  _localPort: 7000
+  _remoteHost: 127.0.0.1
+  _remotePort: 9000
+  _useBundle: 0
+--- !u!4 &1664538456
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664538453}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.054765, y: 0.0000022721622, z: 11.06028}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1677766649 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
@@ -455,32 +525,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1677766655}
-  moveSpeed: 1
-  rotationSpeed: 100
---- !u!114 &1677766662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1677766649}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d729e41a097df8d4399f78b83dd8b468, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1677766663
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1677766649}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 457eb623a8f2de94792c0cb6c64e2fd2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  maxSpeed: 5
+  sprintSpeed: 8
+  baseRotationSpeed: 75
+  neutralPosition: {x: 0, y: 0.3, z: 0.15}
+  zAmplifier: 2
+  neutralZoneRadiusZ: 0.08
+  neutralZoneRadiusX: 0.05
+  rotationLockThreshold: 0.03
+  jumpThreshold: 0.125
+  jumpForce: 300
+  grabThreshold: 0.8
 --- !u!136 &1677766664
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -646,13 +701,7 @@ PrefabInstance:
       addedObject: {fileID: 1677766656}
     - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1677766662}
-    - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1677766664}
-    - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1677766663}
     - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1677766670}
@@ -668,3 +717,4 @@ SceneRoots:
   - {fileID: 1780967771}
   - {fileID: 829530548}
   - {fileID: 465650737}
+  - {fileID: 1664538456}
