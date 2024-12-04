@@ -1,4 +1,4 @@
-/*using UnityEngine;
+using UnityEngine;
 using Leap;  // Ensure the Leap namespace is included
 
 public class HandGestureController : MonoBehaviour
@@ -8,7 +8,7 @@ public class HandGestureController : MonoBehaviour
     public float moveSpeed = 5f;  // Player movement speed
     public float rotationSpeed = 200f;  // Player rotation speed
 
-    void Start()
+void Start()
     {
         // Initialize the Leap Motion controller
         leapController = new Controller();
@@ -45,9 +45,8 @@ public class HandGestureController : MonoBehaviour
             }
         }
     }
-}
-*/
 
+<<<<<<< HEAD
 using UnityEngine;
 using Leap;
 
@@ -154,3 +153,7 @@ public class HandGestureController : MonoBehaviour
         }
     }
 }
+=======
+
+}
+>>>>>>> e850568d844a653ee103ae9c7fba47c53736bee2

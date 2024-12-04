@@ -422,12 +422,16 @@ MonoBehaviour:
   floorPrefab: {fileID: 1513262986078084, guid: f8c3af42d09edea4b946da567819f3fe, type: 3}
   wallPrefab: {fileID: 1542330817563448, guid: 7e72049973bf3dd47b04d3cf5ded5eb2, type: 3}
   ceilingPrefab: {fileID: 1607963608716930, guid: 231c38a64f888ca4087208c320c79d06, type: 3}
+  torchPrefab: {fileID: 5521712150349565211, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
+  keyPrefab: {fileID: 374289202576707483, guid: 78df1db2fbc8ec64f949fac0c05bf693, type: 3}
+  doorPrefab: {fileID: 416386656469751746, guid: 9175d08a6bdddeb48afa15d1b714d918, type: 3}
   floorParent: {fileID: 672450721}
   wallsParent: {fileID: 1780967770}
   myPlayerObject: {fileID: 1677766649}
   isRoofNeeded: 1
   jumpHeight: 2
   gravity: -9.81
+  groundCheckRadius: 0.5
 --- !u!1 &1677766649 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
