@@ -8,8 +8,7 @@ public class DungeonGenerator : MonoBehaviour
     public GameObject ceilingPrefab;
     public GameObject torchPrefab;
     public GameObject keyPrefab;
-    public GameObject doorPrefab;
-
+    public GameObject portalPrefab; // Replacing doorPrefab
 
     public GameObject floorParent;
     public GameObject wallsParent;
@@ -25,7 +24,7 @@ public class DungeonGenerator : MonoBehaviour
 
     bool[,] mapData;
 
-    // Jumping and gravity variables
+    // Movement and gravity variables
     public float jumpHeight = 1f;
     public float gravity = -9.81f;
     private Vector3 velocity;
@@ -35,6 +34,10 @@ public class DungeonGenerator : MonoBehaviour
     private LayerMask groundMask;
 
     private CharacterController controller;
+
+    // Movement-related settings
+    public float moveSpeed = 2f;
+    public float rotationSpeed = 150f;
 
     void Start()
     {
@@ -75,18 +78,45 @@ public class DungeonGenerator : MonoBehaviour
             }
         }
 
-        // Place the door at the maze's exit
-        float doorYPosition = 0.5f; // Slightly above ground level
-        Vector3 doorPosition = new Vector3(mazeSize - 1.5f, doorYPosition, mazeSize - 2); // Align with the wall
-        Quaternion doorRotation = Quaternion.Euler(0, 90, 0); // Rotate to face the hallway
-        Instantiate(doorPrefab, doorPosition, doorRotation);
+        // Place the portal at the maze's exit
+        float portalYPosition = 0.5f; // Slightly above ground level
+        Vector3 portalPosition = new Vector3(mazeSize - 1.5f, portalYPosition, mazeSize - 2); // Align with the wall
+        Quaternion portalRotation = Quaternion.Euler(0, 90, 0); // Rotate to face the hallway
+        Instantiate(portalPrefab, portalPosition, portalRotation);
 
         // Place the key randomly in the maze
         PlaceKey();
     }
 
+    void Update()
+    {
+        // Movement logic
+        isGrounded = Physics.CheckSphere(myPlayerObject.transform.position + Vector3.down * ((controller.height / 2) + 0.1f), groundCheckRadius, groundMask);
 
-    // Add the PlaceKey() method here
+        if (isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
+        }
+
+        if (isGrounded && Input.GetButtonDown("Jump"))
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        }
+
+        // Apply gravity
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
+
+        // Move the player forward/backward
+        float moveForward = Input.GetAxis("Vertical") * moveSpeed * Time.deltaTime;
+        Vector3 move = myPlayerObject.transform.TransformDirection(Vector3.forward * moveForward);
+        controller.Move(move);
+
+        // Rotate the player left/right
+        float rotation = Input.GetAxis("Horizontal") * rotationSpeed * Time.deltaTime;
+        myPlayerObject.transform.Rotate(0, rotation, 0);
+    }
+
     void PlaceKey()
     {
         for (int attempts = 0; attempts < 100; attempts++) // Limit attempts to avoid infinite loops
@@ -102,10 +132,6 @@ public class DungeonGenerator : MonoBehaviour
             }
         }
     }
-
-
-
-
 
     bool[,] GenerateMazeData()
     {
@@ -148,12 +174,12 @@ public class DungeonGenerator : MonoBehaviour
 
         return data;
     }
+
     void PlaceTorchesOnWall(int x, int z)
     {
-        int interval = 1; // Adjust as needed, e.g., 2 or 3
-        float placementProbability = 0.6f; // 60% chance to place a torch on eligible walls
+        int interval = 1;
+        float placementProbability = 0.6f;
 
-        // Skip placing torches near the door
         if (Mathf.Abs(x - (mazeSize - 1.5f)) < 2 && Mathf.Abs(z - (mazeSize - 2)) < 2) return;
 
         if (((x % interval != 0) && (z % interval != 0)) || Random.value > placementProbability) return;
@@ -196,7 +222,7 @@ public class DungeonGenerator : MonoBehaviour
         }
         else
         {
-            return; // Skip placing torches if not a clear X or Z wall
+            return;
         }
 
         Vector3 torchPosition = new Vector3(x, 0, z) + wallOffset;
@@ -205,65 +231,9 @@ public class DungeonGenerator : MonoBehaviour
         newTorch.transform.parent = wallsParent.transform;
     }
 
-
-
-
-
-
-
     void CreateChildPrefabInstance(GameObject prefab, GameObject parent, Vector3 spawnPosition)
     {
         var newGameObject = Instantiate(prefab, spawnPosition, Quaternion.identity);
-        newGameObject.transform.parent = parent.transform; // Parent to the specified GameObject
-    }
-
-    void CreateChildPrefabInstanceWithRotation(GameObject prefab, GameObject parent, Vector3 spawnPosition, Quaternion rotation)
-    {
-        var newGameObject = Instantiate(prefab, spawnPosition, rotation);
-        newGameObject.transform.parent = parent.transform; // Parent to the specified GameObject
-    }
-
-    Vector3 RandomTorchOffset()
-    {
-        // Add slight variation to torch placement
-        float offsetX = Random.Range(-0.1f, 0.1f); // Small horizontal adjustment
-        float offsetZ = Random.Range(-0.1f, 0.1f); // Small depth adjustment
-        return new Vector3(offsetX, 0, offsetZ);
-    }
-
-    void Update()
-    {
-        isGrounded = Physics.CheckSphere(myPlayerObject.transform.position + Vector3.down * ((controller.height / 2) + 0.1f), groundCheckRadius, groundMask);
-
-        if (isGrounded && velocity.y < 0)
-        {
-            velocity.y = -2f;
-        }
-
-        if (isGrounded && Input.GetButtonDown("Jump"))
-        {
-            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        }
-
-        velocity.y += gravity * Time.deltaTime;
-        controller.Move(velocity * Time.deltaTime);
-
-        float moveSpeed = 2f;
-        float moveForward = Input.GetAxis("Vertical") * moveSpeed * Time.deltaTime;
-        Vector3 move = myPlayerObject.transform.TransformDirection(Vector3.forward * moveForward);
-        controller.Move(move);
-
-        float rotationSpeed = 150f;
-        float rotation = Input.GetAxis("Horizontal") * rotationSpeed * Time.deltaTime;
-        myPlayerObject.transform.Rotate(0, rotation, 0);
-    }
-
-    void OnDrawGizmos()
-    {
-        if (controller != null && myPlayerObject != null)
-        {
-            Gizmos.color = isGrounded ? Color.green : Color.red;
-            Gizmos.DrawWireSphere(myPlayerObject.transform.position + Vector3.down * (controller.height / 2), groundCheckRadius);
-        }
+        newGameObject.transform.parent = parent.transform;
     }
 }
