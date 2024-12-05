@@ -182,12 +182,17 @@ public class DirectionalSound : MonoBehaviour
 
             // Normalize azimuth to range [-180, 180]
             if (azimuth > 180) azimuth -= 360;
+            azimuth = azimuth * (-1);
 
             // Send OSC message with channel and azimuth
             var message = new OSCMessage("/NF/play/wallHitSound");
             message.AddValue(OSCValue.Int(1));  // Channel 1 for wall hit
-            message.AddValue(OSCValue.Float(azimuth));  // Azimuth angle
+            //message.AddValue(OSCValue.Float(azimuth));  // Azimuth angle
             transmitter.Send(message);
+
+            var message2 = new OSCMessage("/adm/obj/1/azim");
+            message2.AddValue(OSCValue.Float(azimuth));  // Azimuth angle
+            transmitter.Send(message2);
 
             Debug.Log($"Wall hit detected: Channel 1, Azimuth: {azimuth}°");
         }
