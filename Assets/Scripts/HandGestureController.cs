@@ -230,8 +230,9 @@ public class HandGestureController : MonoBehaviour
     public float sprintSpeed = 8f; // Max sprint speed
     public float baseRotationSpeed = 147f; // Increased rotation speed (40% more)
     public Vector3 neutralPosition = new Vector3(0, 0.3f, 0.15f); // Adjusted neutral position
-    public float zAmplifier = 2f; // Amplifies z-axis movement
-    public float neutralZoneRadiusZ = 0.1056f; // Increased z-axis neutral zone by 10% (20% total increase)
+    public float zAmplifier = 4f; // Amplifies z-axis movement
+    public float neutralZoneRadiusZ = 0.08448f; // Reduced by 20% (original * 0.8)
+
     public float neutralZoneRadiusX = 0.05f; // Neutral zone for x-axis rotation
     public float rotationLockThreshold = 0.03f; // Lock rotation to x-axis position
     public float jumpThreshold = 0.125f; // Jump threshold
@@ -304,7 +305,19 @@ public class HandGestureController : MonoBehaviour
 
 
             // Apply movement and rotation
-            player.position += player.forward * forwardBackwardSpeed * Time.deltaTime;
+            //player.position += player.forward * forwardBackwardSpeed * Time.deltaTime;
+            CharacterController characterController = player.GetComponent<CharacterController>();
+
+            if (characterController != null)
+            {
+                Vector3 movement = player.forward * forwardBackwardSpeed * Time.deltaTime;
+                characterController.Move(movement);
+            }
+            else
+            {
+                Debug.LogError("CharacterController not found on the player!");
+            }
+
             player.Rotate(0, rotationSpeed * Time.deltaTime, 0);
 
             // Jump detection (y-axis)
