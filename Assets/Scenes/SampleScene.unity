@@ -468,7 +468,7 @@ MonoBehaviour:
   wallPrefab: {fileID: 1542330817563448, guid: 7e72049973bf3dd47b04d3cf5ded5eb2, type: 3}
   ceilingPrefab: {fileID: 1607963608716930, guid: 231c38a64f888ca4087208c320c79d06, type: 3}
   torchPrefab: {fileID: 5521712150349565211, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
-  keyPrefab: {fileID: 374289202576707483, guid: 78df1db2fbc8ec64f949fac0c05bf693, type: 3}
+  crystalPrefab: {fileID: 1011319553682498, guid: 8ad137f6808375f4e885d60451f0c4fc, type: 3}
   portalPrefab: {fileID: 7699797564275601927, guid: c98bbf11a0ed1c541aabb28487225784, type: 3}
   floorParent: {fileID: 672450721}
   wallsParent: {fileID: 1780967770}
@@ -506,35 +506,13 @@ MonoBehaviour:
   sprintSpeed: 8
   baseRotationSpeed: 75
   neutralPosition: {x: 0, y: 0.3, z: 0.15}
-  neutralZoneRadius: 0.08
-  rotationThreshold: 0.1
+  zAmplifier: 2
+  neutralZoneRadiusZ: 0.1056
+  neutralZoneRadiusX: 0.05
+  rotationLockThreshold: 0.03
   jumpThreshold: 0.125
   jumpForce: 300
   grabThreshold: 0.8
---- !u!114 &1677766662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1677766649}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d729e41a097df8d4399f78b83dd8b468, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1677766663
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1677766649}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 457eb623a8f2de94792c0cb6c64e2fd2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!136 &1677766664
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -598,6 +576,51 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1801547782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1801547785}
+  - component: {fileID: 1801547783}
+  m_Layer: 0
+  m_Name: BackgroundMusicManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1801547783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801547782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ade9703eda9b3c84f889f6b44343b34e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  transmitter: {fileID: 465650738}
+--- !u!4 &1801547785
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801547782}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.054765, y: 0.0000022721622, z: 11.06028}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -700,13 +723,7 @@ PrefabInstance:
       addedObject: {fileID: 1677766656}
     - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1677766662}
-    - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1677766664}
-    - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1677766663}
     - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1677766670}
@@ -723,3 +740,4 @@ SceneRoots:
   - {fileID: 829530548}
   - {fileID: 465650737}
   - {fileID: 649955324}
+  - {fileID: 1801547785}

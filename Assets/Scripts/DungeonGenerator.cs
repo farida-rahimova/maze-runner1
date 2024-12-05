@@ -7,7 +7,7 @@ public class DungeonGenerator : MonoBehaviour
     public GameObject wallPrefab;
     public GameObject ceilingPrefab;
     public GameObject torchPrefab;
-    public GameObject keyPrefab;
+    public GameObject crystalPrefab;
     public GameObject portalPrefab; // Replacing doorPrefab
 
     public GameObject floorParent;
@@ -38,6 +38,8 @@ public class DungeonGenerator : MonoBehaviour
     // Movement-related settings
     public float moveSpeed = 2f;
     public float rotationSpeed = 150f;
+
+    private bool isCrystalPlaced = false; // To ensure only one crystal is placed
 
     void Start()
     {
@@ -84,8 +86,8 @@ public class DungeonGenerator : MonoBehaviour
         Quaternion portalRotation = Quaternion.Euler(0, 90, 0); // Rotate to face the hallway
         Instantiate(portalPrefab, portalPosition, portalRotation);
 
-        // Place the key randomly in the maze
-        PlaceKey();
+        // Place the crystal randomly in the maze
+        PlaceCrystal();
     }
 
     void Update()
@@ -117,21 +119,37 @@ public class DungeonGenerator : MonoBehaviour
         myPlayerObject.transform.Rotate(0, rotation, 0);
     }
 
-    void PlaceKey()
+    void PlaceCrystal()
     {
-        for (int attempts = 0; attempts < 100; attempts++) // Limit attempts to avoid infinite loops
+        if (isCrystalPlaced) return;
+
+        for (int attempts = 0; attempts < 100; attempts++)
         {
             int x = Random.Range(1, mazeSize - 1);
             int z = Random.Range(1, mazeSize - 1);
 
-            if (!mapData[x, z]) // Check if the position is an open space
+            if (!mapData[x, z])
             {
-                Vector3 keyPosition = new Vector3(x, 1, z); // Adjust height as needed
-                Instantiate(keyPrefab, keyPosition, Quaternion.identity);
+                Vector3 crystalPosition = new Vector3(x, 1, z);
+                GameObject crystal = Instantiate(crystalPrefab, crystalPosition, Quaternion.identity);
+
+                // Dynamically assign the tag
+                crystal.tag = "Grabbable";
+
+                // Add the CrystalPickup script
+                crystal.AddComponent<CrystalPickup>();
+
+                isCrystalPlaced = true;
                 break;
             }
         }
+
+        if (!isCrystalPlaced)
+        {
+            Debug.LogError("Failed to place the crystal!");
+        }
     }
+
 
     bool[,] GenerateMazeData()
     {

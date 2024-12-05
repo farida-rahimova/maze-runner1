@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3705028537381535112}
   - component: {fileID: 5634532462982891454}
   - component: {fileID: 2093443782267337543}
-  - component: {fileID: -4330669151224611679}
   - component: {fileID: 1025235399972878605}
   m_Layer: 0
   m_Name: rust_key
@@ -85,18 +84,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &-4330669151224611679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 374289202576707483}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 493408ad1e5af544e871b0dd22fd2a94, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!135 &1025235399972878605
 SphereCollider:
   m_ObjectHideFlags: 0
