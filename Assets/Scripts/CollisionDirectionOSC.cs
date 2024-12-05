@@ -182,7 +182,7 @@ public class DirectionalSound : MonoBehaviour
 
             // Normalize azimuth to range [-180, 180]
             if (azimuth > 180) azimuth -= 360;
-            azimuth = azimuth * (-1);
+            //azimuth = azimuth * (-1);
 
             // Send OSC message with channel and azimuth
             var message = new OSCMessage("/NF/play/wallHitSound");
