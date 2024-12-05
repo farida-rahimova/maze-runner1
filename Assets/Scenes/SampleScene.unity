@@ -469,7 +469,7 @@ MonoBehaviour:
   ceilingPrefab: {fileID: 1607963608716930, guid: 231c38a64f888ca4087208c320c79d06, type: 3}
   torchPrefab: {fileID: 5521712150349565211, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
   keyPrefab: {fileID: 374289202576707483, guid: 78df1db2fbc8ec64f949fac0c05bf693, type: 3}
-  portalPrefab: {fileID: 919132149155446097, guid: 9732154bda742694a806ec4c91622e7c, type: 3}
+  portalPrefab: {fileID: 7699797564275601927, guid: c98bbf11a0ed1c541aabb28487225784, type: 3}
   floorParent: {fileID: 672450721}
   wallsParent: {fileID: 1780967770}
   myPlayerObject: {fileID: 1677766649}

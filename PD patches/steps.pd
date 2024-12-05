@@ -1,0 +1,7 @@
+#N canvas 788 268 450 300 12;
+#X obj 78 57 mrpeach/routeOSC /NF/play/stepSound;
+#X obj 87 174 select 3;
+#X msg 96 206 open;
+#X obj 111 246 readsf~;
+#X obj 82 110 unpack f;
+#X obj 195 264 dac~;
