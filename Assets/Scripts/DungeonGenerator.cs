@@ -82,9 +82,13 @@ public class DungeonGenerator : MonoBehaviour
 
         // Place the portal at the maze's exit
         float portalYPosition = 0.5f; // Slightly above ground level
-        Vector3 portalPosition = new Vector3(mazeSize - 1.5f, portalYPosition, mazeSize - 2); // Align with the wall
-        Quaternion portalRotation = Quaternion.Euler(0, 90, 0); // Rotate to face the hallway
+        Vector3 portalPosition = new Vector3(mazeSize - 2f, portalYPosition, mazeSize - 1.5f); // Adjusted position
+        Quaternion portalRotation = Quaternion.Euler(0, 180, 0); // Rotated to face outward
         Instantiate(portalPrefab, portalPosition, portalRotation);
+        Debug.Log($"Portal instantiated at position: {portalPosition} with rotation: {portalRotation}");
+
+
+
 
         // Place the crystal randomly in the maze
         PlaceCrystal();
