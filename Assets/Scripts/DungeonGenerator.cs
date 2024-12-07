@@ -87,9 +87,6 @@ public class DungeonGenerator : MonoBehaviour
         Instantiate(portalPrefab, portalPosition, portalRotation);
         Debug.Log($"Portal instantiated at position: {portalPosition} with rotation: {portalRotation}");
 
-
-
-
         // Place the crystal randomly in the maze
         PlaceCrystal();
     }
@@ -127,33 +124,51 @@ public class DungeonGenerator : MonoBehaviour
     {
         if (isCrystalPlaced) return;
 
-        for (int attempts = 0; attempts < 100; attempts++)
+        int maxAttempts = 100; // Limit attempts to avoid infinite loops
+        float minDistanceFromPlayer = 5f; // Minimum distance from the player
+        float minDistanceFromPortal = 5f; // Minimum distance from the portal
+
+        // Get the player's position
+        Vector3 playerPosition = myPlayerObject.transform.position;
+
+        // Get the portal's position (find the portal in the scene)
+        Vector3 portalPosition = FindObjectOfType<Portal>().transform.position;
+
+        for (int attempts = 0; attempts < maxAttempts; attempts++)
         {
             int x = Random.Range(1, mazeSize - 1);
             int z = Random.Range(1, mazeSize - 1);
 
+            // Ensure the selected position is not a wall
             if (!mapData[x, z])
             {
-                Vector3 crystalPosition = new Vector3(x, 1, z);
-                GameObject crystal = Instantiate(crystalPrefab, crystalPosition, Quaternion.identity);
+                Vector3 potentialPosition = new Vector3(x, 1, z); // Adjust height if necessary
 
-                // Dynamically assign the tag
-                crystal.tag = "Grabbable";
+                // Calculate distances
+                float distanceToPlayer = Vector3.Distance(potentialPosition, playerPosition);
+                float distanceToPortal = Vector3.Distance(potentialPosition, portalPosition);
 
-                // Add the CrystalPickup script
-                crystal.AddComponent<CrystalPickup>();
+                // Check if the position is far enough from both the player and the portal
+                if (distanceToPlayer >= minDistanceFromPlayer && distanceToPortal >= minDistanceFromPortal)
+                {
+                    // Instantiate the crystal
+                    GameObject crystal = Instantiate(crystalPrefab, potentialPosition, Quaternion.identity);
 
-                isCrystalPlaced = true;
-                break;
+                    // Dynamically assign the tag
+                    crystal.tag = "Grabbable";
+
+                    // Add the CrystalPickup script
+                    crystal.AddComponent<CrystalPickup>();
+
+                    isCrystalPlaced = true;
+                    Debug.Log($"Crystal placed at ({x}, {z}), far from player and portal.");
+                    return;
+                }
             }
         }
 
-        if (!isCrystalPlaced)
-        {
-            Debug.LogError("Failed to place the crystal!");
-        }
+        Debug.LogError("Failed to place the crystal far enough from the player and portal after 100 attempts.");
     }
-
 
     bool[,] GenerateMazeData()
     {
