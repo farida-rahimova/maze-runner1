@@ -190,8 +190,8 @@ MonoBehaviour:
   _localReceiver: {fileID: 0}
   _localHost: 192.168.244.139
   _localPort: 7000
-  _remoteHost: 127.0.0.1
-  _remotePort: 9001
+  _remoteHost: 149.222.206.227
+  _remotePort: 9000
   _useBundle: 0
 --- !u!1 &649955322
 GameObject:

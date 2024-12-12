@@ -1,4 +1,4 @@
-#N canvas 0 0 1920 966 12;
+#N canvas 953 0 958 980 12;
 #X obj 137 188 mrpeach/unpackOSC;
 #X obj 61 416 bng 19 250 50 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000;
 #X msg 30 613 start;
@@ -14,8 +14,8 @@
 #X obj 90 707 readsf~ 2;
 #X obj 659 557 readsf~ 2;
 #X obj 706 685 *~;
-#X obj 736 601 loadbang;
-#X msg 735 642 0.1;
+#X obj 851 452 loadbang;
+#X msg 850 493 0.1;
 #X obj 96 763 *~;
 #X obj 190 562 vsl 19 162 0 1 0 0 empty empty empty 0 -9 0 12 #fcfcfc #000000 #000000 0 1;
 #X obj 574 607 spigot;
@@ -24,7 +24,7 @@
 #X obj 251 697 spigot;
 #X obj 290 673 tgl 19 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000 0 1;
 #X obj 251 673 bng 19 250 50 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000;
-#X obj 840 542 vsl 19 162 0 1 0 0 empty empty empty 0 -9 0 12 #fcfcfc #000000 #000000 0 1;
+#X obj 840 546 vsl 19 162 0 1 0 0 empty empty empty 0 -9 0 12 #fcfcfc #000000 #000000 0 1;
 #X obj 455 337 sel 4 0;
 #X obj 505 411 bng 19 250 50 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000;
 #X msg 1019 514 start;
@@ -81,6 +81,12 @@
 #X obj 2075 366 r start6;
 #X msg 2014 455 open torch.wav;
 #X obj 137 228 mrpeach/routeOSC /NF/play/wallHitSound /NF/play/music /NF/play/stepSound /NF/play/crystal /NF/play/torchSound;
+#X msg 281 492 1;
+#X obj 284 429 loadbang;
+#X obj 1292 462 loadbang;
+#X msg 1291 503 0.15;
+#X obj 1792 472 loadbang;
+#X msg 1791 513 0.07;
 #X connect 0 0 81 0;
 #X connect 1 0 5 0;
 #X connect 2 0 12 0;
@@ -101,6 +107,7 @@
 #X connect 13 2 21 0;
 #X connect 14 0 65 1;
 #X connect 15 0 16 0;
+#X connect 16 0 25 0;
 #X connect 17 0 65 0;
 #X connect 18 0 17 1;
 #X connect 19 0 41 0;
@@ -120,7 +127,7 @@
 #X connect 31 0 49 0;
 #X connect 32 0 33 0;
 #X connect 32 2 36 0;
-#X connect 33 0 65 1;
+#X connect 33 0 65 2;
 #X connect 34 0 43 0;
 #X connect 35 0 34 1;
 #X connect 36 0 34 0;
@@ -139,7 +146,7 @@
 #X connect 53 0 64 0;
 #X connect 54 0 55 0;
 #X connect 54 2 58 0;
-#X connect 55 0 65 1;
+#X connect 55 0 65 3;
 #X connect 56 0 62 0;
 #X connect 57 0 56 1;
 #X connect 58 0 56 0;
@@ -156,7 +163,6 @@
 #X connect 69 0 80 0;
 #X connect 70 0 71 0;
 #X connect 70 2 74 0;
-#X connect 71 0 65 1;
 #X connect 72 0 78 0;
 #X connect 73 0 72 1;
 #X connect 74 0 72 0;
@@ -174,3 +180,9 @@
 #X connect 81 2 48 0;
 #X connect 81 3 61 0;
 #X connect 81 4 77 0;
+#X connect 82 0 18 0;
+#X connect 83 0 82 0;
+#X connect 84 0 85 0;
+#X connect 85 0 37 0;
+#X connect 86 0 87 0;
+#X connect 87 0 59 0;
