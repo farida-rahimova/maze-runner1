@@ -1,61 +1,108 @@
 using UnityEngine;
+using System.Collections.Generic;
 using extOSC;
 
 public class TorchSoundController : MonoBehaviour
 {
-    public OSCTransmitter transmitter; // Reference to the extOSC transmitter
-    public float maxDistance = 10f; // Maximum distance to hear torches
-    public float minVolumeDistance = 3f; // Distance for maximum volume
-    public GameObject torchPrefab; // Prefab reference for torches
-    public int torchChannelStart = 5; // Starting OSC channel for torches
+    public OSCTransmitter transmitter; // OSC transmitter for sending messages
+    public Transform player; // Player's transform
+    public float maxProximityDistance = 10f; // Maximum distance to detect torches
+    public int maxTorches = 6; // Maximum number of torches to handle at a time
+    public LayerMask torchLayer; // Layer for torches
 
-    private GameObject[] torches;
-
-    void Start()
-    {
-        // Find all torches in the scene
-        torches = GameObject.FindGameObjectsWithTag("TorchHighPoly");
-    }
+    private int[] torchChannels = { 6, 7, 8, 9, 10, 11 }; // Channels for up to 6 torches
+    private Dictionary<GameObject, int> torchChannelMap = new Dictionary<GameObject, int>(); // Maps torches to channels
+    private List<GameObject> activeTorches = new List<GameObject>(); // Torches currently playing sound
 
     void Update()
     {
-        foreach (GameObject torch in torches)
-        {
-            SendTorchSoundData(torch);
-        }
+        HandleTorchSounds();
     }
 
-    private void SendTorchSoundData(GameObject torch)
+    void HandleTorchSounds()
     {
-        Vector3 playerToTorch = torch.transform.position - transform.position;
-        float distance = playerToTorch.magnitude;
+        // Get all nearby torches within the proximity radius
+        Collider[] nearbyTorches = Physics.OverlapSphere(player.position, maxProximityDistance, torchLayer);
 
-        if (distance <= maxDistance)
+        // Convert to a list of GameObjects for easier comparison
+        List<GameObject> currentTorches = new List<GameObject>();
+        foreach (var torch in nearbyTorches)
         {
-            // Calculate azimuth
-            float azimuth = Mathf.Atan2(playerToTorch.z, playerToTorch.x) * Mathf.Rad2Deg;
+            currentTorches.Add(torch.gameObject);
+        }
 
-            // Calculate volume based on distance
-            float volume = Mathf.Clamp(1f - (distance - minVolumeDistance) / (maxDistance - minVolumeDistance), 0f, 1f);
-
-            // Determine unique channel for each torch
-            int torchChannel = torchChannelStart + torch.GetInstanceID() % 1000; // Ensures unique channels
-
-            // Send OSC message
-            if (transmitter != null)
+        // Stop sounds for torches no longer in proximity
+        foreach (var torch in activeTorches)
+        {
+            if (!currentTorches.Contains(torch))
             {
-                var message = new OSCMessage("/NF/play/torchSound");
-                message.AddValue(OSCValue.Int(torchChannel)); // Torch-specific channel
-                message.AddValue(OSCValue.Float(azimuth));    // Azimuth angle
-                message.AddValue(OSCValue.Float(volume));     // Volume level
-                transmitter.Send(message);
+                StopTorchSound(torch);
+            }
+        }
 
-                Debug.Log($"Sent OSC message for torch: Channel {torchChannel}, Azimuth {azimuth}, Volume {volume}");
-            }
-            else
+        // Play sounds for new torches in proximity, limit to maxTorches
+        int torchCount = 0;
+        foreach (var torch in currentTorches)
+        {
+            if (!activeTorches.Contains(torch) && torchCount < maxTorches)
             {
-                Debug.LogError("OSCTransmitter is not assigned in TorchSoundController!");
+                PlayTorchSound(torch);
+                torchCount++;
             }
+        }
+
+        // Update the list of active torches
+        activeTorches = currentTorches;
+    }
+
+    void PlayTorchSound(GameObject torch)
+    {
+        // Assign a channel to the torch if it doesn't already have one
+        if (!torchChannelMap.ContainsKey(torch))
+        {
+            int channel = torchChannels[torchChannelMap.Count % torchChannels.Length];
+            torchChannelMap[torch] = channel;
+        }
+
+        int assignedChannel = torchChannelMap[torch];
+
+        // Calculate spatial parameters (azimuth, elevation, distance)
+        Vector3 directionToTorch = (torch.transform.position - player.position).normalized;
+        float azimuth = Mathf.Atan2(directionToTorch.z, directionToTorch.x) * Mathf.Rad2Deg;
+        float elevation = Mathf.Asin(directionToTorch.y / directionToTorch.magnitude) * Mathf.Rad2Deg;
+        float distance = Vector3.Distance(player.position, torch.transform.position);
+
+        // Normalize azimuth to range [-180, 180]
+        if (azimuth > 180) azimuth -= 360;
+        azimuth = azimuth * -1;
+        // Send play message
+        var playMessage = new OSCMessage("/NF/play/torchSound");
+        playMessage.AddValue(OSCValue.Int(assignedChannel));
+        transmitter.Send(playMessage);
+
+        // Send ADM message
+        var admMessage = new OSCMessage($"/adm/obj/{assignedChannel}/aed");
+        admMessage.AddValue(OSCValue.Float(azimuth)); // Azimuth
+        admMessage.AddValue(OSCValue.Float(elevation)); // Elevation
+        admMessage.AddValue(OSCValue.Float(distance)); // Distance
+        transmitter.Send(admMessage);
+
+        Debug.Log($"Torch {torch.name} playing sound: Channel: {assignedChannel}, Azimuth: {azimuth}, Elevation: {elevation}, Distance: {distance}");
+    }
+
+    void StopTorchSound(GameObject torch)
+    {
+        if (torchChannelMap.TryGetValue(torch, out int channel))
+        {
+            // Send stop message for the specific channel
+            var stopMessage = new OSCMessage("/NF/stop/torchSound");
+            stopMessage.AddValue(OSCValue.Int(channel));
+            transmitter.Send(stopMessage);
+
+            // Remove the torch from the channel map
+            torchChannelMap.Remove(torch);
+
+            Debug.Log($"Torch {torch.name} stopped playing sound on Channel: {channel}");
         }
     }
 }

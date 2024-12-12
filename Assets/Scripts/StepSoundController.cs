@@ -3,48 +3,72 @@ using extOSC;
 
 public class StepSoundController : MonoBehaviour
 {
-    public OSCTransmitter transmitter; // Reference to the extOSC transmitter
-    private CharacterController playerController; // Reference to the player's CharacterController
-    public float stepInterval = 0.5f; // Time between steps
-    private float stepTimer = 0f; // Timer to track when to play the next step sound
-    public int stepChannel = 3; // OSC channel for steps sound
+    public OSCTransmitter transmitter; // OSC transmitter for sending messages
+    public Transform playerTransform;  // Reference to the player's Transform
+
+    private Vector3 lastPosition; // Track the player's last position
+    private bool isMoving = false; // Track whether the player is currently moving
 
     void Start()
     {
-        playerController = GetComponent<CharacterController>();
+        // Initialize the last position to the player's initial position
+        lastPosition = playerTransform.position;
     }
 
     void Update()
     {
-        if (IsPlayerMoving())
+        // Calculate player movement distance
+        float movementDistance = Vector3.Distance(playerTransform.position, lastPosition);
+
+        // If movement is detected
+        if (movementDistance > 0.01f && !isMoving)
         {
-            stepTimer -= Time.deltaTime;
-            if (stepTimer <= 0f)
-            {
-                PlayStepSound();
-                stepTimer = stepInterval; // Reset the timer
-            }
+            isMoving = true;
+            StartStepSound();
         }
-        else
+        // If player has stopped moving
+        else if (movementDistance <= 0.01f && isMoving)
         {
-            stepTimer = 0f; // Reset the timer if the player stops moving
+            isMoving = false;
+            StopStepSound();
         }
+
+        // Update the last position
+        lastPosition = playerTransform.position;
     }
 
-    private bool IsPlayerMoving()
-    {
-        // Check if the player is moving based on CharacterController velocity
-        return playerController.velocity.magnitude > 0.1f;
-    }
-
-    private void PlayStepSound()
+    private void StartStepSound()
     {
         if (transmitter != null)
         {
-            var message = new OSCMessage("/NF/play/stepSound");
-            message.AddValue(OSCValue.Int(stepChannel)); // Channel 3 for steps
-            transmitter.Send(message);
-            Debug.Log("Sent OSC message for step sound: /NF/play/stepSound");
+            // Start step sound
+            var stepMessage = new OSCMessage("/NF/play/stepSound");
+            stepMessage.AddValue(OSCValue.Int(3)); // Channel 3 for step sound
+            transmitter.Send(stepMessage);
+
+            // Set elevation to -90 degrees
+            var elevMessage = new OSCMessage("/adm/obj/3/elev");
+            elevMessage.AddValue(OSCValue.Float(-90f)); // Elevation angle
+            transmitter.Send(elevMessage);
+
+            Debug.Log("Sent step sound start message: /NF/play/stepSound and elevation /adm/obj/3/elev -90°");
+        }
+        else
+        {
+            Debug.LogError("OSCTransmitter is not assigned in StepSoundController!");
+        }
+    }
+
+    private void StopStepSound()
+    {
+        if (transmitter != null)
+        {
+            // Stop step sound
+            var stepMessage = new OSCMessage("/NF/play/stepSound");
+            stepMessage.AddValue(OSCValue.Int(0)); // Stop the step sound
+            transmitter.Send(stepMessage);
+
+            Debug.Log("Sent step sound stop message: /NF/play/stepSound");
         }
         else
         {
