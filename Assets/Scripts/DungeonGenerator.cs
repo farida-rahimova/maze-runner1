@@ -160,6 +160,7 @@ public class DungeonGenerator : MonoBehaviour
                     // Add the CrystalPickup script
                     crystal.AddComponent<CrystalPickup>();
 
+
                     isCrystalPlaced = true;
                     Debug.Log($"Crystal placed at ({x}, {z}), far from player and portal.");
                     return;
@@ -266,6 +267,8 @@ public class DungeonGenerator : MonoBehaviour
 
         GameObject newTorch = Instantiate(torchPrefab, torchPosition, rotation);
         newTorch.transform.parent = wallsParent.transform;
+        // Assign the "Torch" tag to the new torch
+        newTorch.tag = "Torch";
     }
 
     void CreateChildPrefabInstance(GameObject prefab, GameObject parent, Vector3 spawnPosition)

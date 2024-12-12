@@ -8,7 +8,6 @@ public class TorchSoundController : MonoBehaviour
     public Transform player; // Player's transform
     public float maxProximityDistance = 10f; // Maximum distance to detect torches
     public int maxTorches = 6; // Maximum number of torches to handle at a time
-    public LayerMask torchLayer; // Layer for torches
 
     private int[] torchChannels = { 6, 7, 8, 9, 10, 11 }; // Channels for up to 6 torches
     private Dictionary<GameObject, int> torchChannelMap = new Dictionary<GameObject, int>(); // Maps torches to channels
@@ -21,14 +20,18 @@ public class TorchSoundController : MonoBehaviour
 
     void HandleTorchSounds()
     {
-        // Get all nearby torches within the proximity radius
-        Collider[] nearbyTorches = Physics.OverlapSphere(player.position, maxProximityDistance, torchLayer);
+        // Find all torches with the "Torch" tag
+        GameObject[] allTorches = GameObject.FindGameObjectsWithTag("Torch");
 
-        // Convert to a list of GameObjects for easier comparison
+        // Filter torches by proximity
         List<GameObject> currentTorches = new List<GameObject>();
-        foreach (var torch in nearbyTorches)
+        foreach (GameObject torch in allTorches)
         {
-            currentTorches.Add(torch.gameObject);
+            float distance = Vector3.Distance(player.position, torch.transform.position);
+            if (distance <= maxProximityDistance)
+            {
+                currentTorches.Add(torch);
+            }
         }
 
         // Stop sounds for torches no longer in proximity
@@ -75,6 +78,7 @@ public class TorchSoundController : MonoBehaviour
         // Normalize azimuth to range [-180, 180]
         if (azimuth > 180) azimuth -= 360;
         azimuth = azimuth * -1;
+
         // Send play message
         var playMessage = new OSCMessage("/NF/play/torchSound");
         playMessage.AddValue(OSCValue.Int(assignedChannel));

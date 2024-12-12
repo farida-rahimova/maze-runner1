@@ -52,6 +52,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 493408ad1e5af544e871b0dd22fd2a94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  grabDistance: 2
+  transmitter: {fileID: 0}
+  channel: 2
 --- !u!135 &9091119274940441442
 SphereCollider:
   m_ObjectHideFlags: 0
