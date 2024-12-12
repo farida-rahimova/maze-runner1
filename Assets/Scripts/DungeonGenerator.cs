@@ -8,7 +8,7 @@ public class DungeonGenerator : MonoBehaviour
     public GameObject ceilingPrefab;
     public GameObject torchPrefab;
     public GameObject crystalPrefab;
-    public GameObject portalPrefab; // Replacing doorPrefab
+    public GameObject portalPrefab;
 
     public GameObject floorParent;
     public GameObject wallsParent;
