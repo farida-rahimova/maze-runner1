@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.jg.fullscreengameview": {
+      "version": "https://github.com/JorGra/JG-UnityEditor-GameViewFullscreen.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "a3f3598cb044fd1f2662ec92836a3704f0aeaba3"
+    },
     "com.unity.2d.animation": {
       "version": "9.1.3",
       "depth": 1,
@@ -30,11 +37,11 @@
       "depth": 2,
       "source": "registry",
       "dependencies": {
+        "com.unity.burst": "1.7.3",
         "com.unity.2d.sprite": "1.0.0",
         "com.unity.mathematics": "1.1.0",
-        "com.unity.modules.uielements": "1.0.0",
         "com.unity.modules.animation": "1.0.0",
-        "com.unity.burst": "1.7.3"
+        "com.unity.modules.uielements": "1.0.0"
       },
       "url": "https://packages.unity.com"
     },
