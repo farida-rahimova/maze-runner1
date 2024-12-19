@@ -190,8 +190,8 @@ MonoBehaviour:
   _localReceiver: {fileID: 0}
   _localHost: 192.168.244.139
   _localPort: 7000
-  _remoteHost: 149.222.206.227
-  _remotePort: 9000
+  _remoteHost: 127.0.0.1
+  _remotePort: 9001
   _useBundle: 0
 --- !u!1 &649955322
 GameObject:
@@ -564,6 +564,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   transmitter: {fileID: 465650738}
   playerTransform: {fileID: 1677766655}
+--- !u!114 &1677766677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1677766649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce801188f560144fa6763b442c9120d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  transmitter: {fileID: 465650738}
+  player: {fileID: 1677766655}
+  maxProximityDistance: 10
+  maxTorches: 6
 --- !u!1 &1780967770
 GameObject:
   m_ObjectHideFlags: 0
@@ -744,6 +760,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1677766676}
+    - targetCorrespondingSourceObject: {fileID: 5063892561705487337, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1677766677}
   m_SourcePrefab: {fileID: 100100000, guid: b9e7e0a2e69dc024b92681add8156529, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
