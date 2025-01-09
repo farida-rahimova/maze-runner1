@@ -141,7 +141,6 @@ we added the full screen mode to the game so you can use the play mode in full s
 ## Future Enhancements
 
 - Add more interactive elements (e.g., enemies, traps).
-- Refine sound effects for better spatial accuracy.
 - Include additional gestures for advanced controls.
 - Optimize performance for larger maze sizes.
 
