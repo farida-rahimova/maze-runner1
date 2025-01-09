@@ -99,7 +99,7 @@ we added the full screen mode to the game so you can use the play mode in full s
   <img src="./photo assets/hand tracking plain.jpg" alt="hand tracking" />
   </div>
 
-  - Parameters here woked best with the controller:
+  - Parameters here worked best with the controller:
   <div style="display: flex; justify-content: center gap: 10px;">
   <img src="./photo assets/control parameters.png" alt="parameters" />
   </div>
