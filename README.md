@@ -1,5 +1,8 @@
 # 2024ws-maze-runner
 Maze Runner is an immersive game combining Unity, Leap Motion, Pure Data, and a Sound Dome. The project creates a dynamic maze environment where players navigate using Leap Motion hand gestures, interact with game elements, and experience spatial audio using OSC messages and ADM (Audio Definition Model) for sound positioning.
+
+[You can find all the scripts here](./Assets/Scripts)
+
 <div style="display: flex; justify-content: center; gap: 10px;">
   <img src="./photo assets/architecture.png" alt="Architecture" />
   
@@ -129,6 +132,7 @@ we added the full screen mode to the game so you can use the play mode in full s
   <img src="./photo assets/environment.png" alt="environment" width="200"  />
   <img src="./photo assets/portal.png" alt="portal" width="200"  />
 </div>
+
 ---
 
 ## Contributors
