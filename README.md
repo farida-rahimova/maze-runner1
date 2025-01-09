@@ -55,7 +55,6 @@ To run the Maze Runner project, ensure you have the following:
 <div>
   <img src="./photo assets/ultraleap.png" alt="Ultraleap" width="200"  />
   <img src="./photo assets/unity.png" alt="unity" width="200"  />
-  <img src="./photo assets/extOSC.jfif" alt="extOSC" width="200"  />
 </div>
 
 ---
