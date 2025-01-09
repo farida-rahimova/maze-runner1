@@ -110,7 +110,8 @@ we added the full screen mode to the game so you can use the play mode in full s
 
 - **OSC Messages**: Unity communicates sound event data to Pure Data using ExtOSC.
 - **Directional Sound**:
-  - Pure Data handles spatial audio using ADM messages.
+  - Pure Data handles playback of sounds.
+  - ADM messages are used for sound possition.
   - Sounds are placed in the environment corresponding to player actions.
 - **Sound Types**:
   - Background music: Distance set to 0.
