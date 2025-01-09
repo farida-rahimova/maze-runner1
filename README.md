@@ -46,7 +46,7 @@ To run the Maze Runner project, ensure you have the following:
 - **extOSC** Unity package for OSC managment (https://github.com/Iam1337/extOSC?tab=readme-ov-file)
 - **Ultraleap Gemini Driver** for Leap Motion (https://leap2.ultraleap.com/downloads/leap-motion-controller/)
 - **Pure Data** (for sound processing)
-- **Sound Dome** setup for spatial audio (optional but recommended)
+- **Sound Dome** setup for spatial audio
 
 <div>
   <img src="./photo assets/leap.webp" alt="leap motion" width="200"  />
