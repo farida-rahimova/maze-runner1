@@ -107,7 +107,7 @@ we added the full screen mode to the game so you can use the play mode in full s
 
 ### Sound Management
 
-- **OSC Messages**: Unity communicates sound event data to Pure Data using ExtOSC.
+- **OSC Messages**: Unity communicates sound event data to Pure Data using ExtOSC. The OSCManager in unity has to be set to send messages to the IP (149.222.206.227) and receiving port (9000) of the OSC broadcaster.
 - **Directional Sound**:
   - Pure Data handles playback of sounds.
   - ADM messages are used for sound possition.
